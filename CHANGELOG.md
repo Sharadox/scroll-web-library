@@ -22,6 +22,24 @@ SmoothScroll no longer imports its page CSS: a global stylesheet imported from a
 
 SmoothScroll brings the page CSS Lenis needs (html.lenis heights, no browser smoothing while it runs, nothing scrolls while stopped), so sites drop their copies; built with library-build so the stylesheet ships; useScrolledPast; current library versions
 
+## 0.6.0
+
+- useScrolledPast: whether the page has scrolled past a point (#26)
+
+## 0.5.1
+
+- Workflows from the shared source (#21)
+- Workflows from the shared source (#22)
+- Latest Sharadox libraries: web-library ^0.8.0 (#25)
+
+## 0.5.0
+
+- glideIntoView (0.5.0) (#17)
+
+## 0.4.2
+
+- A glide never carries over to the next page (0.4.2) (#15)
+
 ## 0.4.1
 
 SectionLink leaves Next.js scrolling on for sections of other pages ("/en#contact"), so they land on the section
@@ -37,3 +55,16 @@ A finger swipe's step glide starts after the touch event, so smooth scrolling (L
 ## 0.3.0
 
 Glide, scroll-steps
+
+## 0.2.0
+
+- Security policy; shared actions 0.1.6 (third-party actions pinned) (#3)
+- Links to the page already open scroll to the top (0.2.0) (#5)
+
+## 0.1.1
+
+- American English; engines follows the Node.js LTS (#1)
+
+## 0.1.0
+
+- Start scroll-web-library (0.1.0)
