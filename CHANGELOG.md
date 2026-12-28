@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/scroll-web-library`, newest first.
 
+## 0.7.5
+
+Uses web-library 0.12.1-development.75, so the Luis Pires Decor sites install one copy of it.
+
 ## 0.7.4
 
 Boxes that scroll on their own (long lists, pop-ups) scroll under the wheel instead of the page (Lenis allowNestedScroll).
