@@ -1,0 +1,273 @@
+{
+  "name": "@sharadox/scroll-web-library",
+  "description": "Scrolling for React websites: smooth inertial scrolling with anchor jumps (Lenis) and the active section with page progress.",
+  "homepage": "https://sharadox.com/en/documentation/scroll-web-library",
+  "install": "pnpm add @sharadox/scroll-web-library",
+  "guide": "Scrolling for React websites:\n\n- **Smooth scrolling:** inertial scrolling with Lenis, including in-page anchor links that stop above a fixed header. A link to the page already open (the logo on the home page) glides back to the top instead of reloading. Smoothing turns off for visitors who prefer reduced motion; same-page links still skip the reload.\n- **Glide:** `glideTo(top)` moves the page through the smooth scrolling, so code-driven moves ease like the visitor's own. `glideIntoView(element)` brings an element into view, clear of the top bar, when it isn't wholly in view (a form's thank-you after sending on a phone).\n- **Scroll steps:** `useScrollSteps(section, count)` gives a tall pinned section that shows steps one after another (a timelapse, a story) one step per scroll gesture: one wheel turn, trackpad swipe or finger swipe. It doesn't take many to get from one step to the next.\n- **Active section:** which section holds the middle of the screen, how far through it you are, and how far down the page. That's what section indicators and progress bars need.",
+  "modules": [
+    {
+      "name": "active-section",
+      "summary": "",
+      "exports": [
+        {
+          "name": "useActiveSection",
+          "kind": "function",
+          "import": "@sharadox/scroll-web-library/active-section",
+          "signatures": ["useActiveSection(ids: readonly string[]): ActiveSection"],
+          "summary": "Follows the scroll: which of the sections (by element id, in page order) holds the middle of the screen, how far\nthrough it, and how far down the page. For section indicators and progress bars.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "ActiveSection",
+          "kind": "interface",
+          "import": "@sharadox/scroll-web-library/active-section/type",
+          "signatures": ["interface ActiveSection"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "active",
+              "type": "string",
+              "optional": false,
+              "summary": "The id of the section the middle of the screen is in.",
+              "default": ""
+            },
+            {
+              "name": "within",
+              "type": "number",
+              "optional": false,
+              "summary": "How far through the active section the middle of the screen is, 0–1.",
+              "default": ""
+            },
+            {
+              "name": "page",
+              "type": "number",
+              "optional": false,
+              "summary": "How far down the whole page the visitor is, 0–1.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "glide",
+      "summary": "",
+      "exports": [
+        {
+          "name": "registerGlider",
+          "kind": "function",
+          "import": "@sharadox/scroll-web-library/glide",
+          "signatures": ["registerGlider(next: Glider | null): void"],
+          "summary": "Called by `SmoothScroll` with its smooth scrolling while it runs, and with null when it stops.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "glideTo",
+          "kind": "function",
+          "import": "@sharadox/scroll-web-library/glide",
+          "signatures": ["glideTo(top: number, properties?: GlideOptions): void"],
+          "summary": "Moves the page to `top` (pixels from the top of the page): through the smooth scrolling when it runs, so the\nmove eases like every other; otherwise the browser glides there, or jumps when the visitor prefers reduced motion.",
+          "examples": ["glideTo(section.offsetTop, { duration: 0.9 });"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "Glider",
+          "kind": "interface",
+          "import": "@sharadox/scroll-web-library/glide/type",
+          "signatures": ["interface Glider"],
+          "summary": "What moves the page smoothly: the smooth scrolling `SmoothScroll` starts, while it runs.",
+          "examples": [],
+          "members": [
+            {
+              "name": "scrollTo",
+              "type": "(top: number, options?: { duration?: number }) => void",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        },
+        {
+          "name": "GlideOptions",
+          "kind": "interface",
+          "import": "@sharadox/scroll-web-library/glide/type",
+          "signatures": ["interface GlideOptions"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "duration",
+              "type": "number",
+              "optional": true,
+              "summary": "How long the glide takes, in seconds (with smooth scrolling).",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "glide-into-view",
+      "summary": "",
+      "exports": [
+        {
+          "name": "glideIntoView",
+          "kind": "function",
+          "import": "@sharadox/scroll-web-library/glide-into-view",
+          "signatures": ["glideIntoView(element: Element, properties?: GlideIntoViewOptions): void"],
+          "summary": "Brings an element into view when it isn't wholly in view already: the page glides (through the smooth scrolling,\nlike every other move) until the element's top sits `offset` pixels below the top of the window, clear of a fixed\nbar. For something that appears in place of something taller, such as a form's thank-you after sending on a phone.",
+          "examples": ["<div ref={(element) => element && glideIntoView(element)}>Thank you</div>"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "GlideIntoViewOptions",
+          "kind": "interface",
+          "import": "@sharadox/scroll-web-library/glide-into-view/type",
+          "signatures": ["interface GlideIntoViewOptions"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "offset",
+              "type": "number",
+              "optional": true,
+              "summary": "The room kept above the element, for a fixed bar at the top: 96 pixels by default.",
+              "default": ""
+            },
+            {
+              "name": "duration",
+              "type": "number",
+              "optional": true,
+              "summary": "How long the glide takes, in seconds (with smooth scrolling).",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "scroll-steps",
+      "summary": "",
+      "exports": [
+        {
+          "name": "useScrollSteps",
+          "kind": "function",
+          "import": "@sharadox/scroll-web-library/scroll-steps",
+          "signatures": [
+            "useScrollSteps(section: RefObject<Element | null>, count: number, properties?: ScrollStepsOptions): void"
+          ],
+          "summary": "For a tall pinned section that shows `count` steps one after another as the page scrolls through it: while it is\npinned, each scroll gesture (a wheel turn, a trackpad swipe, a finger swipe) moves exactly one step, gliding to\nthat step's place, instead of taking many to get there. Past the first or last step the page scrolls on as usual.\nKeyboard and scrollbar scrolling are left alone. Step `index` sits in the middle of its share of the section.",
+          "examples": ["const section = useRef<HTMLElement>(null);\nuseScrollSteps(section, 7);"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "ScrollStepsOptions",
+          "kind": "interface",
+          "import": "@sharadox/scroll-web-library/scroll-steps/type",
+          "signatures": ["interface ScrollStepsOptions"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "duration",
+              "type": "number",
+              "optional": true,
+              "summary": "How long each step's glide takes, in seconds. 0.9 by default.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "scrolled-past",
+      "summary": "",
+      "exports": [
+        {
+          "name": "useScrolledPast",
+          "kind": "function",
+          "import": "@sharadox/scroll-web-library/scrolled-past",
+          "signatures": ["useScrolledPast(point: number | ((windowHeight: number) => number)): boolean"],
+          "summary": "Whether the page has scrolled past a point, kept up to date as it scrolls: a distance in pixels, or a function of\nthe window's height (`(height) => height * 0.6`, past most of the first screen). False until the page has loaded.\nFor a bar that turns solid once the page moves, or an action that appears below the hero.",
+          "examples": ["const scrolled = useScrolledPast(24);"],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "section-link",
+      "summary": "",
+      "exports": [
+        {
+          "name": "SectionLink",
+          "kind": "component",
+          "import": "@sharadox/scroll-web-library/section-link",
+          "signatures": [
+            "SectionLink(properties: Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkProps<any>> & LinkProps<any> & {} & RefAttributes<HTMLAnchorElement>): Element"
+          ],
+          "summary": "Next.js `Link` for a section of a page. For one on this page (`#contact`), Next.js updates the address and\n`SmoothScroll` does the scrolling (`scroll={false}`), so the page glides there instead of two scrolls fighting. For\none on another page (`/en#contact`), Next.js goes to that page and scrolls to the section itself, as `Link` does.",
+          "examples": [
+            "<SectionLink href=\"#contact\">Contact</SectionLink>\n<SectionLink href=\"/en#contact\">Contact</SectionLink>"
+          ],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "smooth-scroll",
+      "summary": "",
+      "exports": [
+        {
+          "name": "SmoothScroll",
+          "kind": "component",
+          "import": "@sharadox/scroll-web-library/smooth-scroll",
+          "signatures": ["SmoothScroll(properties: SmoothScrollProperties): null"],
+          "summary": "Smooth, inertial page scrolling, including in-page anchor links (plain ones and `SectionLink`s) and `#top`, which\nglides to the top of whatever page is open. A link to the page already open (the logo on the home page, for one)\nglides back to the top instead of reloading. Smoothing is off when the visitor prefers reduced motion: anchors then\njump, and the same-page link still goes to the top without reloading. It works in a page or in a layout. A page's smoothing stops as soon as the\naddress is another page's, and only one page smooths at a time; a new page leaves the wheel and touch alone for a moment while\nNext.js places it. So a glide still under way from the previous page (a trackpad's momentum, say) can't send the new\npage to the old page's place. It only works while the page moves: between scrolls it rests, and wakes on the next\nwheel, touch, scroll or glide.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "SmoothScrollProperties",
+          "kind": "interface",
+          "import": "@sharadox/scroll-web-library/smooth-scroll/type",
+          "signatures": ["interface SmoothScrollProperties"],
+          "summary": "",
+          "examples": [],
+          "members": [
+            {
+              "name": "duration",
+              "type": "number",
+              "optional": true,
+              "summary": "Seconds a scroll gesture takes to settle. Defaults to 1.15.",
+              "default": ""
+            },
+            {
+              "name": "anchorOffset",
+              "type": "number",
+              "optional": true,
+              "summary": "Pixels to stop above an in-page anchor target (for a fixed header). Defaults to -60.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    }
+  ]
+}
