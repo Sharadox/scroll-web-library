@@ -1,15 +1,57 @@
 # @sharadox/scroll-web-library
 
-> Smooth scrolling (Lenis) and active-section tracking for React.
+> Scrolling for React websites: smooth inertial scrolling with anchor jumps (Lenis) and the active section with page progress.
 
-- /scrolled-past: useScrolledPast(point: px | (windowHeight) => px) → boolean, kept up to date on scroll and resize (a bar that turns solid, an action that appears below the hero)
-- /smooth-scroll: <SmoothScroll duration=1.15 anchorOffset=-60 /> — off with prefers-reduced-motion; handles a[href^="#"] clicks; sites keep the page CSS Lenis needs in their own global stylesheet (a stylesheet imported from a library changes the order Next.js loads the site's styles in)
-- /active-section: useActiveSection(ids: readonly string[]) → { active: id at viewport middle, within: 0–1 through it, page: 0–1 page progress }
-- Peer: react. License: Sharadox Open Source License 0.3.0
-- SmoothScroll works in a page or a layout (it starts afresh for every pathname). Each page's smoothing stops the moment the address is another page's (link, back or forward) and a new page stops the previous one's, so a glide or trackpad momentum from the old page never moves the new one; for 300 ms after a page opens, wheel and touch are left to the browser while Next.js places it (0.4.2).
-- SmoothScroll also turns plain clicks on links to the current page (same path, no hash or query, no target, no modifier keys) into a scroll to the top, without reloading — with or without reduced motion.
-- /glide: glideTo(top, { duration? }) — through the running SmoothScroll (Lenis) or window.scrollTo (smooth, or auto with reduced motion); registerGlider is internal to SmoothScroll
-- /glide-into-view: glideIntoView(element, { offset? = 96, duration? }) — glides the element's top to offset below the window's top, only when it isn't wholly in view (0.5.0)
-- /scroll-steps: useScrollSteps(sectionRef, count, { duration? = 0.9 }) — while the section is pinned, each wheel gesture (a pause of 180 ms starts a new one) or finger swipe (30 px+) glides exactly one step; step i sits at top + (i + 0.5) / count × (height − innerHeight); past the ends the page scrolls on
-- /section-link: <SectionLink href …LinkProps> — next/link; for "#id" on this page scroll={false} (SmoothScroll glides), for "/path#id" Next.js navigates and scrolls as usual; SmoothScroll glides (or, with reduced motion, jumps) to the anchor even though Link took the click
-- Changes by version: CHANGELOG.md (in the package)
+Full documentation: https://sharadox.com/en/documentation/scroll-web-library
+
+Scrolling for React websites:
+
+- **Smooth scrolling:** inertial scrolling with Lenis, including in-page anchor links that stop above a fixed header. A link to the page already open (the logo on the home page) glides back to the top instead of reloading. Smoothing turns off for visitors who prefer reduced motion; same-page links still skip the reload.
+- **Glide:** `glideTo(top)` moves the page through the smooth scrolling, so code-driven moves ease like the visitor's own. `glideIntoView(element)` brings an element into view, clear of the top bar, when it isn't wholly in view (a form's thank-you after sending on a phone).
+- **Scroll steps:** `useScrollSteps(section, count)` gives a tall pinned section that shows steps one after another (a timelapse, a story) one step per scroll gesture: one wheel turn, trackpad swipe or finger swipe. It doesn't take many to get from one step to the next.
+- **Active section:** which section holds the middle of the screen, how far through it you are, and how far down the page. That's what section indicators and progress bars need.
+
+## Install
+
+```sh
+pnpm add @sharadox/scroll-web-library
+```
+
+## API
+
+Each export in a line: its signature and the first sentence of its JSDoc. Its properties, examples and the rest of its words: https://sharadox.com/en/documentation/scroll-web-library.
+
+### `@sharadox/scroll-web-library/active-section`
+
+- `useActiveSection(ids: readonly string[]): ActiveSection`: Follows the scroll: which of the sections (by element id, in page order) holds the middle of the screen, how far through it, and how far down the page.
+- `interface ActiveSection`
+
+### `@sharadox/scroll-web-library/glide`
+
+- `registerGlider(next: Glider | null): void`: Called by `SmoothScroll` with its smooth scrolling while it runs, and with null when it stops.
+- `glideTo(top: number, properties?: GlideOptions): void`: Moves the page to `top` (pixels from the top of the page): through the smooth scrolling when it runs, so the move eases like every other; otherwise the browser glides there, or jumps when the visitor prefers reduced motion.
+- `interface Glider`: What moves the page smoothly: the smooth scrolling `SmoothScroll` starts, while it runs.
+- `interface GlideOptions`
+
+### `@sharadox/scroll-web-library/glide-into-view`
+
+- `glideIntoView(element: Element, properties?: GlideIntoViewOptions): void`: Brings an element into view when it isn't wholly in view already: the page glides (through the smooth scrolling, like every other move) until the element's top sits `offset` pixels below the top of the window, clear of a fixed bar.
+- `interface GlideIntoViewOptions`
+
+### `@sharadox/scroll-web-library/scroll-steps`
+
+- `useScrollSteps(section: RefObject<Element | null>, count: number, properties?: ScrollStepsOptions): void`: For a tall pinned section that shows `count` steps one after another as the page scrolls through it: while it is pinned, each scroll gesture (a wheel turn, a trackpad swipe, a finger swipe) moves exactly one step, gliding to that step's place, instead of taking many to get there.
+- `interface ScrollStepsOptions`
+
+### `@sharadox/scroll-web-library/scrolled-past`
+
+- `useScrolledPast(point: number | ((windowHeight: number) => number)): boolean`: Whether the page has scrolled past a point, kept up to date as it scrolls: a distance in pixels, or a function of the window's height (`(height) => height * 0.6`, past most of the first screen).
+
+### `@sharadox/scroll-web-library/section-link`
+
+- `SectionLink(properties: Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkProps<any>> & LinkProps<any> & {} & RefAttributes<HTMLAnchorElement>): Element`: Next.js `Link` for a section of a page.
+
+### `@sharadox/scroll-web-library/smooth-scroll`
+
+- `SmoothScroll(properties: SmoothScrollProperties): null`: Smooth, inertial page scrolling, including in-page anchor links (plain ones and `SectionLink`s) and `#top`, which glides to the top of whatever page is open.
+- `interface SmoothScrollProperties`
